@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宠物轮回测试 - 你的宠物下辈子会是什么？</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f9f4e6 0%, #e6f3ff 100%);
+            color: #5a4a42;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+        }
+        
+        h1 {
+            color: #8b7355;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1:after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(to right, #ffb347, #ffcc33);
+            border-radius: 2px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: #a18c71;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+        
+        .pets-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            font-size: 2.5rem;
+            color: #d4a574;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 20px;
+        }
+        
+        .input-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(139, 115, 85, 0.15);
+            border: 2px dashed #d4a574;
+        }
+        
+        .result-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(139, 115, 85, 0.15);
+            border: 2px solid #d4a574;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 500px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #8b7355;
+            font-size: 1.1rem;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0d0b8;
+            border-radius: 12px;
+            font-size: 1rem;
+            background-color: #fffef9;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #d4a574;
+            box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.2);
+        }
+        
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #ffb347, #ffcc33);
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            font-size: 1.2rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 179, 71, 0.3);
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 179, 71, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .loading {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        .spinner {
+            width: 70px;
+            height: 70px;
+            border: 8px solid #f3f3f3;
+            border-top: 8px solid #ffb347;
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .result-content {
+            display: none;
+            width: 100%;
+        }
+        
+        .pet-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: #f9f4e6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            margin: 0 auto 25px;
+            border: 5px solid #ffcc33;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .result-title {
+            color: #8b7355;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ffcc33;
+            display: inline-block;
+        }
+        
+        .result-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            text-align: left;
+            background-color: #fffef9;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #ffb347;
+        }
+        
+        .result-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .detail-item {
+            background-color: #f9f4e6;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .detail-item i {
+            font-size: 1.8rem;
+            color: #ffb347;
+            margin-bottom: 10px;
+        }
+        
+        .share-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed #d4a574;
+            width: 100%;
+        }
+        
+        .share-btn {
+            background-color: #8b7355;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+        }
+        
+        .share-btn:hover {
+            background-color: #a18c71;
+        }
+        
+        .disclaimer {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #a18c71;
+            text-align: center;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            border-left: 4px solid #ffcc33;
+        }
+        
+        .paw-print {
+            position: absolute;
+            font-size: 1.5rem;
+            color: #ffb347;
+            opacity: 0.7;
+        }
+        
+        .instructions {
+            background-color: #fffef9;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border-left: 5px solid #d4a574;
+        }
+        
+        .instructions h3 {
+            color: #8b7355;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .pets-icons {
+                font-size: 2rem;
+                gap: 20px;
+            }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #a18c71;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-paw"></i> 宠物轮回测试 <i class="fas fa-paw"></i></h1>
+            <p class="tagline">探索你的宠物下一世会经历怎样的奇妙旅程</p >
+            <div class="pets-icons">
+                <i class="fas fa-dog"></i>
+                <i class="fas fa-cat"></i>
+                <i class="fas fa-dove"></i>
+                <i class="fas fa-fish"></i>
+                <i class="fas fa-rabbit"></i>
+            </div>
+        </header>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> 如何使用</h3>
+            <p>填写你宠物的详细信息，然后点击"测试轮回"按钮。我们将根据宠物的性格、习惯和特点，分析它下一世可能成为的生命形态。</p >
+        </div>
+        
+        <div class="main-content">
+            <section class="input-section">
+                <h2><i class="fas fa-edit"></i> 宠物信息</h2>
+                <form id="pet-form">
+                    <div class="form-group">
+                        <label for="pet-name">宠物名字 *</label>
+                        <input type="text" id="pet-name" placeholder="例如：旺财、咪咪" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label
